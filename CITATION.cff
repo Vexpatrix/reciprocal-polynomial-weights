@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Schur stripping for reciprocal polynomial weights
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/reciprocal-polynomial-weights
+license: CC-BY-4.0
+keywords:
+- Schur algorithm
+- Verblunsky coefficients
+- Fejér-Riesz factorization
+- snake polynomials
+- canonical moments
+- orthogonal polynomials on the unit circle (OPUC)
+- Bernstein-Szegő measures
+- Chebyshev expansion
+- Gegenbauer polynomials
+- Jacobi polynomials
+- Bernstein ellipse
+preferred-citation:
+  type: unpublished
+  title: Schur stripping for reciprocal polynomial weights
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-07'
+  year: 2026
+  doi: 10.5281/zenodo.24952390
+  url: https://doi.org/10.5281/zenodo.24952390
+  notes: Preprint deposited on Zenodo.

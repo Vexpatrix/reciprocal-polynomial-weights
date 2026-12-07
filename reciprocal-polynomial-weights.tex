@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{accent}{RGB}{36,71,93}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdftitle={Schur stripping for reciprocal polynomial weights},pdfauthor={Daniel Duncan}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\raggedbottom
+\title{\textcolor{accent}{Schur stripping for reciprocal polynomial weights}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Put $u=(1+\cos\theta)/2$ and let $P$ be a nonconstant polynomial with nonnegative coefficients and positive constant term. For the circle measure with density proportional to $1/P(u)$, one Schur step replaces $P$ by a polynomial of degree one less whose coefficients are positive. The new coefficients are convolutions of moments of a positive measure on $[0,1]$. Iteration shows that the first $\deg P$ Verblunsky coefficients are negative and the outer spectral factor has positive coefficients. The formula extends to summable power series. Applications give Chebyshev expansions with nonnegative coefficients for exact snake polynomials and for orthogonal polynomials from reciprocal-polynomial modifications of Gegenbauer weights with parameter \(\lambda\ge0\) and Jacobi weights with parameters \((\alpha,-1/2)\), \(\alpha\ge-1/2\).
+\end{abstract}
+\noindent\textbf{Keywords.} Schur algorithm, Verblunsky coefficients, Fej\'er--Riesz factorization, snake polynomials, canonical moments.
+
+\section{Introduction}
+
+A positive trigonometric polynomial has an outer spectral factor. Positive Fourier coefficients alone allow a negative factor coefficient, as squaring the modulus of $1+0.3z-0.05z^2+0.3z^3$ shows. Here the denominator is written as a polynomial in $u=(1+\cos\theta)/2$. Positivity in powers of $u$ governs what happens when the first Schur parameter is removed. One Schur step removes a degree and fills every gap in the denominator.
+
+The eventual vanishing of the Verblunsky coefficients for Bernstein--Szeg\H{o} measures is classical \cite[Theorem~4.3]{Simon}. The result here concerns the denominators at each stage. Xu \cite[Proposition~2.2 and Theorem~2.4]{Xu} proves strict Verblunsky negativity for the lift of Chenevier's weight. His argument starts from negative Fourier moments \cite[Remark~2.5]{Xu}. The reciprocal-polynomial class here even allows a positive second Fourier moment. For \(z=e^{i\theta}\), \(P(u)=1+8u=4\lvert1+z/2\rvert^2\) yields the Poisson kernel at \(-1/2\), whose second Fourier moment is \(1/4\).
+
+On the real line, Szwarc \cite[Theorem~3 and Corollary~1]{Szwarc} discusses criteria for nonnegative connection coefficients, including Wilson's criterion in terms of off-diagonal inner products. For majorants, Nikolov and Shadrin give sufficient conditions for products of square roots of polynomials, with individual factors whose snake derivatives already have nonnegative expansions \cite[Theorem~2.2 in the arXiv version]{NS}. Nikolov asks for further classes in the 2023 collection \cite[p.~8]{Kryvonos} and again in \cite[Problem~7.1]{UP}. Here coefficient signs in the individual denominators provide the condition for the product.
+
+\section{The denominator after one step}
+
+For a probability measure $\sigma$ on the circle, write $F(z)=\int(\zeta+z)/(\zeta-z)\,\dd\sigma(\zeta)$ and $f(z)=(F(z)-1)/(z(F(z)+1))$. For the measures below, the Schur parameters $\alpha_j$ are real. Since $F(0)=1$, the first parameter is $\alpha_0=f(0)=F'(0)/2=\int\overline{\zeta}\,\dd\sigma(\zeta)$. The new Schur function is $(f-\alpha_0)/(z(1-\alpha_0 f))$. This step shifts the Verblunsky sequence by one \cite[{\S}3, especially Theorem~3.1]{Simon}.
+
+\begin{theorem}\label{thm:strip}
+Let $P(u)=\sum_{j\ge0}b_j u^j$, where $b_0>0$, $b_j\ge0$, and $\sum b_j<\infty$. Let $\sigma$ have probability density proportional to $1/P(u)$ relative to $\dd\theta/(2\pi)$. The first Schur iterate again has density proportional to $1/S(u)$, where
+\begin{align}
+S(u)&=\frac{1}{b_0}+\sum_{j\ge1} u^j\sum_{k\ge j+1} b_k \sum_{r=0}^{k-1-j} M_r M_{k-1-j-r},\notag\\
+M_r&=\int_0^1\frac{t^r\sqrt{1-t}}{\pi\sqrt t\,P(t)}\,\dd t. \label{eq:mom}
+\end{align}
+The coefficients of $S$ are nonnegative and summable. If $P$ has degree $m\ge1$, $S$ has degree $m-1$ and every coefficient through that degree is positive. If infinitely many $b_j$ are positive, every coefficient of $S$ is positive.
+\end{theorem}
+
+\begin{proof}
+For constant $P$ the measure is uniform and remains so. Now take $P$ polynomial of degree $m\ge1$. Let $c=\int_0^1 [P(t)\pi\sqrt{t(1-t)}]^{-1}\,\dd t$, and write $\rho$ for the probability measure with this integrand divided by $c$. Pair conjugate points in the Carath\'eodory integral. With $w=(1+z)^2/(4z)$ this gives
+\[
+ F(z)=\frac{1-z}{1+z}G(w),\qquad G(w)=\int_0^1\frac{w}{w-t}\,\dd\rho(t).
+\]
+The substitution $f=(F-1)/(z(F+1))$ into the Schur step gives the next function $F_1=(1-z)G_1(w)/(1+z)$, where
+\[
+ G_1(w)=\frac{1-\alpha_0}{1+\alpha_0}
+ \frac{\displaystyle\int_0^1\frac{t}{w-t}\,\dd\rho(t)}
+ {\displaystyle\int_0^1\frac{1-t}{w-t}\,\dd\rho(t)}.
+\]
+Use the measure $\dd\nu=(1-t)c\,\dd\rho$ and its Cauchy transform $J(w)=\int(w-t)^{-1}\,\dd\nu(t)$. For $z=re^{i\theta}$ with $0<\theta<\pi$ and $r\uparrow1$, the imaginary part of $w$ is $(r-r^{-1})\sin\theta/4<0$. The unnormalized denominator in the last quotient therefore has boundary value
+\[
+ J(u-i0)=B(u)+i\frac{\sqrt{1-u}}{\sqrt u\,P(u)},\qquad
+ B(u)=\operatorname{p.v.}\int\frac{\dd\nu(t)}{u-t}.
+\]
+If $A(u)$ denotes the principal value for the numerator with the same normalization, then $(1-u)A(u)-uB(u)=-c$. Taking the imaginary part of $G_1$ and multiplying by $\tan(\theta/2)=\sqrt{(1-u)/u}$ gives the real part of $F_1$. Thus the reciprocal density has denominator, up to a positive constant,
+\begin{equation}\label{eq:Sboundary}
+ S(u)=uP(u)|J(u-i0)|^2=uP(u)B(u)^2+\frac{1-u}{P(u)}.
+\end{equation}
+There is no singular part to add. Indeed, factor $P(u)=|H(z)|^2$ on $|z|=1$, with $H(0)>0$ and $H$ zero-free on the closed disk. If $m=\deg P$, the monic circle polynomials from degree $m$ onward are $z^j H(1/z)/H(0)$, for $j\ge m$. Orthogonality follows by integrating $z^{j-l}/H(z)$ for $0\le l<j$. Thus the Verblunsky coefficients of the first iterate vanish from index \(m-1\) onward. It is a Bernstein--Szeg\H{o} measure \cite[{\S}4]{Simon}. Its reciprocal density is polynomial in $u$ of degree at most $m-1$.
+
+The coefficients can be read at infinity. Define the polynomial
+\[
+ Q(w)=1+\int_0^1\frac{P(t)-P(w)}{t-w}\,\dd\nu(t).
+\]
+The elementary arcsine transform gives
+\[
+ P(w)J(w)=Q(w)-\sqrt{1-1/w},
+\]
+with the square root tending to $1$ at infinity. This follows by replacing $P(t)$ in the Cauchy integral with $P(w)+(P(t)-P(w))$ and using $\int_0^1 [\pi\sqrt{t(1-t)}(w-t)]^{-1}\,\dd t=1/\sqrt{w(w-1)}$. In particular $P(u)B(u)=Q(u)$ and \eqref{eq:Sboundary} gives
+\[
+ P(w)S(w)=wQ(w)^2+1-w,
+ \qquad S(w)=2\sqrt{w(w-1)}J(w)+wP(w)J(w)^2.
+\]
+The first identity gives $S(0)=1/b_0$. In the second, the first term is bounded at infinity. All positive powers of $w$ come from multiplying the Laurent series $J(w)=\sum_{r\ge0} M_r w^{-r-1}$ in the second term. This gives the asserted coefficients.
+
+For the general case, $\sum_r M_r=\int(1-t)^{-1}\,\dd\nu(t)\le1/b_0$. For each fixed $k$ in the coefficient formula, the sum over $j\ge1$ selects some of the convolution coefficients of $(M_r)$ with itself. Hence the sum of the coefficients of positive degree in $S$ is bounded by $(\sum b_k)(\sum M_r)^2$. Truncating $P$ gives convergence in the sum of absolute coefficients. The moment sequences converge in the same norm by dominated convergence with the factor $1/(1-t)$ in \eqref{eq:mom}. Telescoping the three factors in the coefficient formula gives convergence of the coefficients of the resulting denominators in the sum of absolute coefficients. In particular these denominators converge uniformly on $[0,1]$ and are bounded below by $1/b_0$. Their normalized reciprocal densities converge uniformly. The Schur functions converge on compact subsets of the disk by the Carath\'eodory integral and the Schur step formula, so the limiting denominator is the one for the first iterate. Each $M_r>0$, which proves the strict coefficient claims.
+\end{proof}
+
+\begin{corollary}\label{cor:sign}
+For polynomial $P$ of degree $m$, $-1<\alpha_j<0$ for $j<m$ and $\alpha_j=0$ for $j\ge m$. Its outer spectral factor with $H(0)>0$ has positive coefficients in degrees $0,\ldots,m$. If \(P\) has infinitely many nonzero coefficients, all \(\alpha_j\) are strictly negative and all Taylor coefficients of the outer factor are strictly positive.
+\end{corollary}
+
+\begin{proof}
+For a nonconstant denominator, $1/P(u)$ is strictly decreasing, whereas $\cos\theta=2u-1$ is strictly increasing and has mean zero under uniform circle measure. The covariance is strictly negative, so the first parameter is negative. Apply Theorem~\ref{thm:strip} at each step. The recurrence $\Phi_{j+1}^*=\Phi_j^*-\alpha_j z\Phi_j$ then gives positivity through degree $j+1$ when $\alpha_j<0$. For infinite series, let $P_N$ be the truncations. The analytic logarithms of the factors are the Schwarz integrals of $(\log P_N)/2$, which converge on compact disks to that of the outer factor of $P$. Fix \(\ell\ge1\) and take \(N\) large enough that \(\deg P_N\ge\ell\). The coefficient of \(z^\ell\) in \(\Phi_\ell^*\) is \(-\alpha_{\ell-1}(P_N)\), and each subsequent recurrence step up to \(\Phi_{\deg P_N}^*=H_N/H_N(0)\) adds a polynomial with nonnegative coefficients. The parameters converge by continuity of the finite positive-definite moment systems. This proves strict positivity in the limit.
+\end{proof}
+
+\pagebreak
+\section{Majorants and the real line}
+
+\begin{corollary}\label{cor:snakes}
+Let $P_i,R_j$ be polynomials as in Theorem~\ref{thm:strip}, and set
+\[
+ \mu(x)=\prod_i\sqrt{P_i(x^2)}\prod_j\sqrt{R_j((1+x)/2)},\qquad D=\deg(\mu^2).
+\]
+For $n\ge\lceil D/2\rceil$, the degree-$n$ snake for $\mu$ has a nonnegative Chebyshev expansion and attains its derivative norms at $1$. It maximizes those norms under the interval majorant and under the majorant at its own alternating contact points.
+\end{corollary}
+
+\begin{proof}
+Factor $\mu(\cos\theta)=|H(e^{i\theta})|$ by multiplying the factors for $R_j$ and the factors for $P_i$ with argument $z^2$. Write $H(z)=\sum_{j=0}^D h_j z^j$, with every $h_j\ge0$. The function $\Rea(e^{in\theta}H(e^{-i\theta}))$ is the polynomial $\sum_j h_jT_{|n-j|}(\cos\theta)$ of degree $n$ and lies within the majorant. The polynomial $H$ has a real analytic logarithm in the disk, extending across the circle, with real values at $z=\pm1$. The continuous phase of $e^{in\theta}H(e^{-i\theta})$ thus begins at $0$ and ends at $n\pi$. Its first hits of $0,\pi,\ldots,n\pi$ provide $n+1$ successive alternating contacts. This identifies the snake. The derivative assertion follows from the coefficient criterion of Nikolov and Shadrin \cite[Theorem~1.5 and Proposition~3.2]{NS}.
+\end{proof}
+
+\begin{example}
+The denominator $1+cu^2$ with $c>0$ has two nonreal roots. Both $\sqrt{1+cx^4}$ and $\sqrt{1+c((1+x)/2)^2}$ satisfy Corollary~\ref{cor:snakes}, with starting degrees $2$ and $1$, respectively.
+\end{example}
+
+\begin{corollary}\label{cor:oprl}
+Let $P$ be as in Theorem~\ref{thm:strip} and $\lambda,\beta\ge0$. For each of the weights
+\[
+ \frac{(1-x^2)^{\lambda-1/2}}{P(x^2)},\qquad
+ \frac{(1-x)^{\beta-1/2}(1+x)^{-1/2}}{P((1+x)/2)},
+\]
+the real-line orthogonal polynomials with positive leading coefficients have nonnegative Chebyshev coefficients in every degree. Their maximum modulus on each Bernstein ellipse is attained at the rightmost point. The canonical moments $p_j$ of the probability measure proportional to $(1-t)^\beta[P(t)\sqrt{t(1-t)}]^{-1}\,\dd t$ satisfy $p_j\le1/2$ for every $j\ge1$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:strip} to $P(u)(1-(1-\varepsilon)u)^{-\beta}$. Its coefficients are nonnegative and summable. As $\varepsilon\downarrow0$ the corresponding unnormalized densities converge in $L^1$ to $(1-u)^\beta/P(u)$. Continuity of every finite moment system gives nonpositive Verblunsky coefficients for this limit. In the scalar case the Szeg\H{o} map gives \(2p_j-1=\alpha_{j-1}\) \cite[Theorem~4.3]{DW}. The affine change from \(\cos\theta\) to \(u=(1+\cos\theta)/2\) preserves the ratio defining the canonical moment, since \(u^j=2^{-j}(\cos\theta)^j\) plus lower powers of \(\cos\theta\), whose moments are held fixed.
+
+Under $x=\cos\theta$, the second interval weight lifts to this circle measure. The first lifts to the twofold pullback of the same measure with $\beta=\lambda$. Under a $k$-fold pullback, the monic circle polynomial of degree $kl+i$ is $z^i\Phi_l(z^k)$ for $0\le i<k$. Orthogonality follows by splitting powers into congruence classes modulo $k$. The new parameters are the old ones at indices $kl+k-1$, and zero elsewhere.
+
+For either lift, $\Rea(z^{-n}\Phi_{2n}(z))$ with $z=e^{i\theta}$ is an interval polynomial of degree $n$ in $x=\cos\theta$. Its inner product with each $T_l$, $l<n$, vanishes by the circle orthogonality against $z^{n-l}$ and $z^{n+l}$. The Szeg\H{o} recurrence makes every coefficient of $\Phi_{2n}$ nonnegative, and taking the real part folds the Fourier coefficients into Chebyshev coefficients without changing their signs. On the ellipse $x=(z+z^{-1})/2$, $|z|=R>1$, one has $|T_l(x)|\le (R^l+R^{-l})/2$, with equality simultaneously at $z=R$. Summing proves the ellipse claim.
+\end{proof}
+
+The same positivity holds for all sievings of the symmetric family in Corollary~\ref{cor:oprl}. In the real-line sieve the backward coefficient at a degree divisible by \(k\) is inherited from the original recurrence, and at the other degrees it is \(1/2\) \cite[{\S}1]{Kahler}. To verify this correspondence, let
+\[
+ A_n(w)=w^{-n}\Phi_{2n}(w)/\Phi_{2n}(1),\qquad w=z^k,\qquad z=e^{i\theta}.
+\]
+The circle lift of the symmetric interval measure has half-turn symmetry, so \(\Phi_{2n+1}(w)=w\Phi_{2n}(w)\). The \(k\)-fold pullback therefore gives \(\Rea(z^i A_n(w))\) at degrees \(kn+i\), \(0\le i<k\), normalized at \(1\). Its continuation to \(i=k\) equals \(\Rea A_{n+1}(w)\) by the Szeg\H{o} recurrence. Multiplication by \(x=(z+z^{-1})/2\) gives the two coefficients \(1/2\) at \(0<i<k\).
+
+At \(kn\) with \(n\ge1\), put \(B=w A_{n-1}(w)\), \(\eta=(1+\alpha_{2n-1})/(1-\alpha_{2n-1})\). The recurrence gives \(\Rea A_n=\Rea B\) and \(\Ima A_n=\eta\Ima B\). Thus the convex combination of \(\Rea(z A_n(w))\) and \(\Rea(z^{-1}B)\) equal to \(x\Rea A_n(w)\) has backward coefficient \(\eta/(1+\eta)\). This is the coefficient for \(k=1\) at degree \(n\), as required. The pullback has nonpositive circle parameters, so the proof of Corollary~\ref{cor:oprl} applies.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and
+prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{DW} H. Dette and J. Wagener, Matrix measures on the unit circle, moment spaces, orthogonal polynomials and the Geronimus relations, \emph{Linear Algebra Appl.} \textbf{432} (2010), 1609--1626. \href{https://arxiv.org/abs/0904.4089}{arXiv:0904.4089}.
+\bibitem{Kahler} S. Kahler, Expansions and characterizations of sieved random walk polynomials, \emph{SIGMA} \textbf{19} (2023), 103, 18 pp. \href{https://sigma-journal.com/2023/103/}{doi:10.3842/SIGMA.2023.103}.
+\bibitem{UP} G. Nikolov, Snake Polynomials, \S7 in M.~Manskova, \emph{Open problems UP24}, 2025, pp.~12--13. \href{https://arxiv.org/abs/2504.04845}{arXiv:2504.04845}.
+\bibitem{NS} G. Nikolov and A. Shadrin, On Markov--Duffin--Schaeffer inequalities with a majorant. II, in \emph{Constructive Theory of Functions, Sozopol 2013} (K.~Ivanov, G.~Nikolov and R.~Uluchev, eds.), Prof. Marin Drinov Academic Publishing House, Sofia, 2014, pp.~175--197. \href{https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2013/files_CTF-2013/15-Nikolov-Shadrin.pdf}{Proceedings}. \href{https://arxiv.org/abs/1210.7795v1}{2012 arXiv version}.
+\bibitem{Simon} B. Simon, OPUC on one foot, \emph{Bull. Amer. Math. Soc.} \textbf{42} (2005), 431--460. \href{https://arxiv.org/abs/math/0502485}{arXiv:math/0502485}.
+\bibitem{Szwarc} R. Szwarc, Linearization and connection coefficients of orthogonal polynomials, \emph{Monatsh. Math.} \textbf{113} (1992), 319--329. \href{https://www.math.uni.wroc.pl/~szwarc/ps/lincon.pdf}{Author's copy}.
+\bibitem{Xu} S. Xu, Positivity and asymptotics for Chenevier's orthogonal polynomials, 2026. \href{https://arxiv.org/abs/2609.10328}{arXiv:2609.10328}.
+\bibitem{Kryvonos} G. Nikolov, Snake polynomials with positive Chebyshev expansions, in L.~Kryvonos, \emph{Open problems on polynomials, their zero distribution and related questions: 2023}, 2023, pp.~6--8. \href{https://arxiv.org/abs/2312.07754v1}{arXiv:2312.07754}.
+\end{thebibliography}
+\end{document}
